@@ -18,6 +18,7 @@ layer_hid_size = 3
 layer_in_size = len(inps[0])
 layer_out_size = len(true_predictions[0])
 
+
 weights_h = 2 * np.random.random((layer_in_size, layer_hid_size)) - 1
 weights_out = 2 * np.random.random((layer_hid_size, layer_out_size)) - 1
 
