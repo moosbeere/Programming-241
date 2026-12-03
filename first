@@ -296,6 +296,120 @@ for i in range(len(weights)):
 print("Получившиеся веса:", weights)
 print("Предсказания prediction_h:", prediction_h)
 
+------------------------------------------
+#3 задание
+#3.1
+import numpy as np
+
+def neural_networks(inp, weights):
+    return inp.dot(weights)
+
+def get_error(true_prediction, prediction):
+    return (true_prediction - prediction) ** 2
+
+inputs = np.array([150, 40])
+weights = [0.2, 0.3]
+
+prediction = neural_networks(inputs, weights)
+true_prediction = 50
+
+error = get_error(true_prediction, prediction)
+
+print("Предсказание:", prediction)
+print("Правильный ответ:", true_prediction)
+print("Ошибка:", error)
+#3.2
+import numpy as np
+
+def neural_networks(inp, weights):
+    return inp.dot(weights)
+
+def get_error(true_prediction, prediction):
+    return (true_prediction - prediction) ** 2
+
+inputs = np.array([150, 40])
+weights = [0.2, 0.3]
+
+true_prediction = 50
+
+weights[1] = 0.5
+
+prediction = neural_networks(inputs, weights)
+error = get_error(true_prediction, prediction)
+
+print("Получившиеся веса:", weights)
+print("Предсказание:", prediction)
+print("Ошибка:", error)
+#3.3
+import numpy as np
+
+def neural_networks(inp, weights):
+    return inp.dot(weights)
+
+def get_error(true_prediction, prediction):
+    return (true_prediction - prediction) ** 2
+
+inputs = np.array([150, 40])
+weights = [0.2, 0.3]
+
+true_prediction = 50
+
+step = 0.001
+
+prediction = neural_networks(inputs, weights)
+error = get_error(true_prediction, prediction)
+
+while error >= 0.001:
+    weights[1] += step
+
+    prediction = neural_networks(inputs, weights)
+    error = get_error(true_prediction, prediction)
+
+print("Получившиеся веса:", weights)
+print("Предсказание:", prediction)
+print("Ошибка:", error)
+#3.4
+import numpy as np
+
+def neural_networks(inp, weights):
+    return inp.dot(weights)
+
+def get_error(true_prediction, prediction):
+    return (true_prediction - prediction) ** 2
+
+inputs = np.array([150, 40])
+weights = [0.2, 0.3]
+
+true_prediction = 50
+
+learning_rate = 0.00001
+
+for i in range(100):
+
+    prediction = neural_networks(inputs, weights)
+
+    error = get_error(true_prediction, prediction)
+
+    delta = true_prediction - prediction
+
+    weights[0] += delta * inputs[0] * learning_rate
+    weights[1] += delta * inputs[1] * learning_rate
+
+print("Количество итераций:", i + 1)
+print("Получившиеся веса:", weights)
+print("Предсказание:", neural_networks(inputs, weights))
+print("Ошибка:", get_error(true_prediction, neural_networks(inputs, weights)))
+
+
+
+
+
+
+
+
+
+
+
 
 
 
