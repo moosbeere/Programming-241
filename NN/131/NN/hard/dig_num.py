@@ -43,22 +43,27 @@ weight_hid = 0.2 * np.random.random((pixels_per_images, hidden_size)) - 0.1
 weight_out = 0.2 * np.random.random((hidden_size, digits_num)) - 0.1
 
 learning_rate = 0.01
-num_epochs = 100
+num_epochs = 60
 
+# Начало обучения нейронной сети
 for i in range(num_epochs):
     correct_answers = 0
     for j in range(len(train_images)):
         layer_in = train_images[j:j+1]
         layer_hid = relu(layer_in.dot(weight_hid))
+        dropout_mask = np.random.randint(2,size=layer_hid.shape)
+        layer_hid *= dropout_mask * 2
         layer_out = layer_hid.dot(weight_out)
         correct_answers += int(np.argmax(layer_out) == np.argmax(train_labels[j:j+1]))
         layer_out_delta = layer_out - train_labels[j:j+1]
-        layer_hid_delta = layer_out_delta.dot(weight_out.T) * reluderif(layer_hid)
+        layer_hid_delta = layer_out_delta.dot(weight_out.T) * reluderif(layer_hid) * dropout_mask
         weight_out -= layer_hid.T.dot(layer_out_delta) * learning_rate
         weight_hid -= layer_in.T.dot(layer_hid_delta) *  learning_rate
-    # print("Epoch: ", i)
-    # print("Accuracy: %.2f" %(correct_answers * 100/len(train_images)))
+    print("Epoch: ", i)
+    print("Accuracy: %.2f" %(correct_answers * 100/len(train_images)))
+# Окончание обучения нейронной сети
 
+# Тестирование нейронной сети. Проверка работы на тестовых данных
 correct_answers = 0
 for j in range(len(test_images)):
     layer_in = test_images[j:j+1]
