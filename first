@@ -67,8 +67,234 @@ prediction, intermediate = neural_network(inputs, weights)
 
 print("Предсказание:", prediction)
 print("Промежуточные значения:", intermediate)
+----------------------------------------------
+#продолжение с 5 по 10
+#5
 
+def neural_network(inputs, weights):
+   prediction = []
+ 
+   for weight in weights:
+       result = 0
+ 
+       for i in range(len(inputs)):
+           result += inputs[i] * weight[i]
+ 
+       prediction.append(result)
+ 
+   return prediction
+ 
+ 
+# входные данные
+inputs = [1, 2, 3]
+ 
+# веса
+weights = [
+   [0.1, 0.1, 0.1],
+   [0.1, 0.1, 0.1]
+]
+ 
+# работа нейронки
+prediction = neural_network(inputs, weights)
+ 
+print("Предсказания:", prediction)
 
+#6
+def neural_network(inputs, weights):
+   prediction = []
+ 
+   for weight in weights:
+       result = 0
+ 
+       for i in range(len(inputs)):
+           result += inputs[i] * weight[i]
+ 
+       prediction.append(result)
+ 
+   return prediction
+ 
+ 
+# входные данные
+inputs = [1, 1, 1]
+ 
+# веса
+weights = [
+   [0.1, 0.1, 0.1],
+   [0.1, 0.1, 0.1]
+]
+ 
+# переменные для остановки
+stop_1 = False
+stop_2 = False
+ 
+# увеличения веса
+while not (stop_1 and stop_2):
+ 
+   prediction = neural_network(inputs, weights)
+ 
+   if prediction[0] > 0.5:
+       stop_1 = True
+   else:
+       for i in range(len(weights[0])):
+           weights[0][i] += 0.1
+ 
+   if prediction[1] > 0.5:
+       stop_2 = True
+   else:
+       for i in range(len(weights[1])):
+           weights[1][i] += 0.1
+ 
+
+print("Получившиеся веса:", weights)
+print("Предсказания:", neural_network(inputs, weights))
+ 
+#7
+
+def neural_network(inputs, weights):
+   prediction = []
+ 
+   for weight in weights:
+       result = 0
+ 
+       for i in range(len(inputs)):
+           result += inputs[i] * weight[i]
+ 
+       prediction.append(result)
+ 
+   return prediction
+ 
+ 
+# входные данные
+inputs = [2, 3, 4]
+ 
+# наборы весов
+weights_1 = [0.1, 0.2, 0.3]
+weights_2 = [0.2, 0.1, 0.2]
+weights_3 = [0.3, 0.2, 0.1]
+weights_4 = [0.4, 0.2, 0.1]
+ 
+# добавляем все веса в список
+weights = [weights_1, weights_2, weights_3, weights_4]
+ 
+# нейронка
+prediction = neural_network(inputs, weights)
+ 
+print("Предсказания:", prediction)
+
+#8
+def neural_network(inputs, weights):
+   prediction = []
+ 
+   for weight in weights:
+       result = 0
+ 
+       for i in range(len(inputs)):
+           result += inputs[i] * weight[i]
+ 
+       prediction.append(result)
+ 
+   return prediction
+ 
+ 
+# входные данные
+inputs = [1, 1, 1]
+ 
+# веса
+weights_1 = [0.2, 0.3, 0.1]
+weights_2 = [0.1, 0.1, 0.1]
+weights_3 = [0.3, 0.2, 0.1]
+ 
+weights = [weights_1, weights_2, weights_3]
+ 
+prediction = neural_network(inputs, weights)
+ 
+print("Предсказания:", prediction)
+ 
+weights_2 = [0.2, 0.3, 0.1]
+weights = [weights_1, weights_2, weights_3]
+ 
+prediction = neural_network(inputs, weights)
+ 
+print("Новые предсказания:", prediction)
+ 
+#9
+def neural_network(inputs, weights):
+   prediction = []
+ 
+   for weight in weights:
+       result = 0
+ 
+       for i in range(len(inputs)):
+           result += inputs[i] * weight[i]
+ 
+       prediction.append(result)
+ 
+   return prediction
+ 
+ 
+# входные данные
+inputs = [1, 1, 1]
+ 
+# веса
+weights_1 = [0.2, 0.3, 0.1]
+weights_2 = [0.1, 0.1, 0.1]
+weights_3 = [0.3, 0.2, 0.1]
+ 
+weights = [weights_1, weights_2, weights_3]
+ 
+while True:
+ 
+   prediction = neural_network(inputs, weights)
+ 
+   if prediction[0] == prediction[1]:
+       break
+ 
+   weights_2[0] += 0.1
+ 
+
+print("Получившиеся веса:", weights)
+print("Предсказания:", neural_network(inputs, weights))
+ 
+#10
+def neural_network(inputs, weights):
+   prediction_h = []
+ 
+   for weight in weights:
+       result = 0
+ 
+       for i in range(len(inputs)):
+           result += inputs[i] * weight[i]
+ 
+       prediction_h.append(result)
+ 
+   return prediction_h
+ 
+ 
+# входные данные
+inputs = [2, 3, 4]
+ 
+# начальные веса
+weights = [
+   [0.1, 0.1, 0.1],
+   [0.1, 0.1, 0.1],
+   [0.1, 0.1, 0.1]
+]
+ 
+# увеличиваем веса, пока результат не станет больше 5
+for i in range(len(weights)):
+ 
+   prediction_h = neural_network(inputs, weights)
+ 
+   while prediction_h[i] <= 5:
+ 
+       for j in range(len(weights[i])):
+           weights[i][j] += 0.1
+ 
+       prediction_h = neural_network(inputs, weights)
+ 
+
+print("Получившиеся веса:", weights)
+print("Предсказания prediction_h:", prediction_h)
 
 
 
