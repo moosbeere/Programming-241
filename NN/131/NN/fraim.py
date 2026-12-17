@@ -46,6 +46,19 @@ class Tensor(object): #создаем класс Tensor, наследуем от
     def __str__(self):# функция нужна для удобного вывода в консоль
         return str(self.data.__str__())
 
+    def sum(self, axis):  # axis - это ось, по которой будем проводить суммирование
+        if self.autograd:
+            return Tensor(self.data.sum(axis), [self], "sum", True)  # вызываем операцию sum из библиотеки numpy
+        return Tensor(self.data.sum(axis))
+
+    def expand(self, axis, count_copies):  # функция расширения
+        transpose = list(range(0, len(self.data.shape)))  # записываем индексы элементов тензора с заданной размерностью
+        transpose.insert(axis, len(self.data.shape))  # В зависимости от выбранной оси количество элементов тензора будет в начале списка (нулевая ось) или вторым элементом списка (единичная ось). Данный кортеж необходим для дальнейшего транспонирования по осям
+        expand_shape = list(self.data.shape) + [count_copies]  # определяем размерность будущего тензора после расширения
+        expand_data = (self.data.repeat(count_copies).reshape(expand_shape))  # повторяем элементы тензора заданное количество раз и преобразуем к рассчитанной размерности
+        expand_data = expand_data.transpose(transpose)  # в случае нулевой оси производим транспонирование в соответствии с кортежем, иначе не надо его производить.
+        print(expand_data)
+
     # реализуем функцию обратного распространения при операции "+". Данная операция характеризуется неизменным градиентом. В случае другой операции градиент необходимо пересчитать
     def backward(self, grad=None, grad_origin=None):  # grad-origin - это тензор, созданный благодаря текущему тензору
         if self.autograd:
@@ -85,15 +98,11 @@ class Tensor(object): #создаем класс Tensor, наследуем от
             return True
 
 
-a_1 = Tensor([1,2,3], autograd = True)
-a_2 = Tensor([1,2,3], autograd = True)
-a_3 = Tensor([1,2,3], autograd = True)
-a_add_1 = a_1 - (a_2)
-a_add_2 = a_2 - a_3
-a_add_3 = a_add_1 + a_add_2
-a_add_3.backward(Tensor([4,5,3]))
-print(a_1.grad)
-print(a_2.grad)
-print(a_3.grad)
+a_1 = Tensor([[1,2,3], [4,5,6]])
+a_2 = a_1.sum(0)
+a_3 = a_1.sum(1)
+print(a_2)
+
+print(a_2.expand(1,2))
 
 
